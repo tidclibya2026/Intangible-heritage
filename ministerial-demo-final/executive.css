@@ -1,0 +1,4 @@
+.final-statuses{display:flex;gap:8px;flex-wrap:wrap}.final-metrics{grid-template-columns:repeat(3,minmax(0,1fr));margin:0}.demo-detail section{min-width:0}.demo-detail dd{white-space:pre-wrap}.demo-detail bdi{overflow-wrap:anywhere}.demo-detail .detail-fields dt{font-weight:600}.phase-copy .badge{width:fit-content}.roadmap-list button{align-items:start}#pageContent>div:empty{display:none}#pageContent>*{min-width:0;max-width:100%}
+@media(max-width:1050px){.final-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:750px){.final-metrics{grid-template-columns:1fr}.final-statuses .badge{font-size:.77rem}.demo-detail .panel{padding:12px}}
+@media print{.final-metrics{grid-template-columns:repeat(3,minmax(0,1fr))}.demo-detail section{break-inside:auto}.demo-detail .detail-fields{font-size:9pt}.final-statuses{margin:8px 0}.demo-detail .notice{font-size:9pt}}

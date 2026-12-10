@@ -1,0 +1,5 @@
+(function(){'use strict';const base=window.MinisterialModel;
+function summarize(records){const s=base.summarize(records),sources=records.flatMap(r=>r.inventorySources||[]);return {...s,totalRecords:records.length,documentedElements:records.filter(r=>r.inventorySources?.length).length,inventoryDocuments:new Set(sources.map(r=>r.sourceId)).size};}
+function issues(record){const result=[...(record.issues||[])];for(const s of record.inventorySources||[]){if(s.matchStatus==='proposed-scope-review')result.push('ربط القارب الشراعي بالقوارب التقليدية مقترح ويحتاج تحققًا علميًا من النطاق.');if(s.cardNumber&&s.cardNumber!==record.classificationCode)result.push('رقم/رمز البطاقة «'+s.cardNumber+'» يختلف حرفيًا عن كود السجل «'+record.classificationCode+'»؛ لا تجري إعادة ترميز تلقائية.');if(s.collectionDate&&record.collectionDate&&s.collectionDate!==record.collectionDate)result.push('تاريخ جمع المصدر «'+s.collectionDate+'» يختلف في القيمة أو الصيغة عن تاريخ السجل «'+record.collectionDate+'»؛ يحتاج مطابقة ولا يصحح تلقائيًا.');}return [...new Set(result)];}
+window.MinisterialModel=Object.freeze({...base,summarize,issues});
+})();
